@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "me.gamingto12.chathighlighter.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ChatLineMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

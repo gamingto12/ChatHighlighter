@@ -1,0 +1,11 @@
+{
+	"key.category.chathighlighter.main": "ChatHighlighter",
+	"key.chathighlighter.open_menu": "Open highlight menu",
+	"screen.chathighlighter.title": "Highlighted players",
+	"screen.chathighlighter.name": "Player name",
+	"screen.chathighlighter.color": "Color (hex)",
+	"screen.chathighlighter.save": "Save",
+	"screen.chathighlighter.edit": "Edit",
+	"screen.chathighlighter.remove": "Remove",
+	"screen.chathighlighter.empty": "Nobody yet. Type a name, pick a color, press Save."
+}

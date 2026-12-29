@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "chathighlighter",
+	"version": "${version}",
+	"name": "ChatHighlighter",
+	"description": "Highlight chosen players' messages in chat, each in their own color.",
+	"authors": [
+		"gamingto12"
+	],
+	"contact": {
+		"homepage": "https://github.com/gamingto12/ChatHighlighter",
+		"sources": "https://github.com/gamingto12/ChatHighlighter",
+		"issues": "https://github.com/gamingto12/ChatHighlighter/issues"
+	},
+	"license": "GPL-3.0",
+	"icon": "assets/chathighlighter/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"me.gamingto12.chathighlighter.ChatHighlighter"
+		]
+	},
+	"mixins": [
+		"chathighlighter.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.3 <26.5",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
