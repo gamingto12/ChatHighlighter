@@ -13,13 +13,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
 
-/**
- * A "mixin" adds code into one of Minecraft's own methods.
- *
- * <p>ChatComponent$1 is the unnamed class inside Minecraft's chat box that draws the text of each
- * visible line. This runs just before it does, and paints a colored band behind the text. It is the
- * part most likely to need changes when Minecraft updates.</p>
- */
 @Mixin(targets = "net.minecraft.client.gui.components.ChatComponent$1")
 public abstract class ChatLineMixin
 {
