@@ -52,7 +52,7 @@ public final class HighlightScreen extends Screen
 	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics)
+	public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics)
 	{
 		super.extractRenderState(graphics);
 
