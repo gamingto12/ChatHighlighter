@@ -52,10 +52,9 @@ public final class HighlightScreen extends Screen
 	}
 
 	@Override
-	public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
-                                   final float delta)
+	public void extractRenderState(final GuiGraphicsExtractor graphics)
 	{
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+		super.extractRenderState(graphics);
 
 		final int left = left();
 		final List<Integer> typed = Colors.parseColors(hex);
