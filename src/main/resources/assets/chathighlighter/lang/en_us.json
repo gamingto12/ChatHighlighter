@@ -1,6 +1,7 @@
 {
 	"key.category.chathighlighter.main": "ChatHighlighter",
 	"key.chathighlighter.open_menu": "Open highlight menu",
+	"key.chathighlighter.toggle": "Toggle highlighting",
 	"screen.chathighlighter.title": "Highlighted players",
 	"screen.chathighlighter.name": "Player name",
 	"screen.chathighlighter.color": "Color (hex)",

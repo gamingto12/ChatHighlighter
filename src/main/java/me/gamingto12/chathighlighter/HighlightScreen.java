@@ -32,6 +32,7 @@ public final class HighlightScreen extends Screen
 	private EditBox colorBox;
 	private String name = "";
 	private String hex = "FF5555";
+	private HighlightStyle style = HighlightStyle.SOLID;
 	private int page;
 
 	public HighlightScreen()
@@ -94,6 +95,13 @@ public final class HighlightScreen extends Screen
 		colorBox.setResponder(value -> hex = value);
 		addRenderableWidget(colorBox);
 
+		addRenderableWidget(Button.builder(Component.literal(style.name()), button ->
+				{
+					style = HighlightStyle.values()[(style.ordinal() + 1) % HighlightStyle.values().length];
+
+					button.setMessage(Component.literal(style.name()));
+				}).bounds(left, 88, 100, 20).build());
+
 		addRenderableWidget(Button.builder(Component.translatable("screen.chathighlighter.save"), button -> save())
 				.bounds(left + 250, 40, 50, 20)
 				.build());
@@ -125,8 +133,10 @@ public final class HighlightScreen extends Screen
 
 			addRenderableWidget(Button.builder(Component.translatable("screen.chathighlighter.edit"), button ->
 			{
-				nameBox.setValue(entry.name());
-				colorBox.setValue(toText(entry.colors()));
+				name = entry.name();
+				hex = toText(entry.colors());
+				style = entry.style();
+				rebuildWidgets();
 			}).bounds(left + 196, y, 50, 20).build());
 
 			addRenderableWidget(Button.builder(Component.translatable("screen.chathighlighter.remove"), button ->
@@ -193,7 +203,7 @@ public final class HighlightScreen extends Screen
 		if (colors == null || trimmed.isEmpty())
 			return;
 
-		HighlightConfig.put(trimmed, colors);
+		HighlightConfig.put(trimmed, colors, style);
 		name = "";
 		rebuildWidgets();
 	}
