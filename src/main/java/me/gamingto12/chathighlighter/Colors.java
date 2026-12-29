@@ -1,7 +1,6 @@
 package me.gamingto12.chathighlighter;
 
 import net.minecraft.util.ARGB;
-import org.spongepowered.asm.mixin.Unique;
 
 import java.util.ArrayList;
 import java.util.List;
