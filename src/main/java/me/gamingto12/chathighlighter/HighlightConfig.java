@@ -9,8 +9,9 @@ import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-
+import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.chat.Component;
 
 /** The highlight list, saved in config/chathighlighter.json. */
 public final class HighlightConfig
@@ -27,9 +28,9 @@ public final class HighlightConfig
 	}
 
 	/** Adds a player, or changes their color if they are already listed. */
-	public static void put(final String name, final List<Integer> color)
+	public static void put(final String name, final List<Integer> color, final HighlightStyle style)
 	{
-		final HighlightEntry entry = new HighlightEntry(name, color);
+		final HighlightEntry entry = new HighlightEntry(name, color, style);
 
 		for (int i = 0; i < ENTRIES.size(); i++)
 		{
@@ -43,6 +44,19 @@ public final class HighlightConfig
 
 		ENTRIES.add(entry);
 		save();
+	}
+
+	public static HighlightEntry find(final String name)
+	{
+		for (final HighlightEntry entry : ENTRIES)
+		{
+			if (entry.name().equalsIgnoreCase(name))
+			{
+				return entry;
+			}
+		}
+
+		return null;
 	}
 
 	public static void remove(final HighlightEntry entry)

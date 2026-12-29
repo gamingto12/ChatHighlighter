@@ -1,5 +1,6 @@
 package me.gamingto12.chathighlighter.mixin;
 
+import me.gamingto12.chathighlighter.*;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -11,11 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
-
-import me.gamingto12.chathighlighter.Colors;
-import me.gamingto12.chathighlighter.HighlightConfig;
-import me.gamingto12.chathighlighter.HighlightEntry;
-import me.gamingto12.chathighlighter.SenderMatcher;
 
 /**
  * A "mixin" adds code into one of Minecraft's own methods.
@@ -52,6 +48,9 @@ public abstract class ChatLineMixin
 	private void chathighlighter$drawHighlight(final GuiMessage.Line line, final int lineIndex, final float alpha,
 			final CallbackInfo info)
 	{
+		if (!ChatHighlighter.enabled)
+			return;
+
 		final HighlightEntry entry = SenderMatcher.find(line.parent().content().getString(), HighlightConfig.entries());
 
 		if (entry == null)
@@ -64,12 +63,16 @@ public abstract class ChatLineMixin
 		final int bottom = val$chatBottom - lineIndex * val$entryHeight;
 		final int top = bottom - val$entryHeight;
 
-		// alpha makes the band fade out along with old messages.
 		final float strength = Colors.isLight(entry.colors().getFirst()) ? DARKENED_OPACITY : OPACITY;
-		final int opacity = (int) (alpha * strength * 255);
+		float pulse = 1F;
+		if (entry.style() == HighlightStyle.PULSE)
+			pulse = 0.7F + 0.3F * (float) Math.sin(System.currentTimeMillis() / 300.0);
 
-		final int left = -4;
-		final int right = width + 8;
+		final int opacity = (int) (alpha * strength * 255 * pulse);
+
+		final boolean stripe = entry.style() == HighlightStyle.STRIPE;
+		final int left = stripe ? -2 : -4;
+		final int right = stripe ? 0 : width + 8;
 
 		for (int x = left; x < right; x += 2)
 		{
