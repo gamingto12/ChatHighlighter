@@ -178,8 +178,6 @@ public final class HighlightScreen extends Screen
 		}
 	}
 
-	// graphics.fill(left, y, left + 192, y + 20, opaque(Colors.readable(entry.colors().getFirst())));
-
 	private void changePage(final int amount)
 	{
 		page += amount;

@@ -10,8 +10,6 @@ import java.util.regex.Pattern;
  * <p>Servers with chat plugins often send chat as plain text with no sender attached, so the text
  * is read instead. Only the part before the message (the "header") is searched, so that somebody
  * merely mentioning a name is not highlighted.</p>
- *
- * <p>This class deliberately uses no Minecraft classes, so it can be tested by itself.</p>
  */
 public final class SenderMatcher
 {
