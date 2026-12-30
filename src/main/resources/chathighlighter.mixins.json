@@ -3,7 +3,8 @@
 	"package": "me.gamingto12.chathighlighter.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ChatLineMixin"
+		"ChatLineMixin",
+		"ChatSoundMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
