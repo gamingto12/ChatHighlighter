@@ -24,7 +24,6 @@ public abstract class ChatLineMixin
 	@Unique
     private static final float DARKENED_OPACITY = 0.6F;
 
-	// These three are Minecraft's own variables, so their names must match exactly.
 	@Shadow
 	@Final
 	int val$chatBottom;

@@ -19,7 +19,7 @@ public final class SenderMatcher
 	private static final Pattern FORMAT_CODES = Pattern.compile("§.");
 
 	/** Vanilla chat: "&lt;Name&gt; message", possibly after a timestamp or tag. */
-	private static final Pattern VANILLA = Pattern.compile("^(?:\\[[^\\]]*]\\s*)*<([^>]+)>");
+	private static final Pattern VANILLA = Pattern.compile("^(?:\\[[^\\]]*]|[^\\[<>:»›➤➜→])*<([^<>]+)>");
 
 	private SenderMatcher() {}
 
